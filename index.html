@@ -134,7 +134,7 @@
       </section>
       <section id="events">
         <section class="upcoming-events">
-          <h2 class="section-title">Upcoming Events</h2>
+          <h2 class="section-title">Season 2 Timeline</h2>
 
           <div class="events-grid">
             <div class="event-card">
@@ -151,6 +151,7 @@
               </div>
               <div class="event-content">
                 <h3 class="event-title">AOAI Genesis</h3>
+                <span class="event-status">Completed</span>
               </div>
               <div class="event-date">
                 <span class="date-day">10</span>
@@ -844,5 +845,25 @@
         <p class="last-updated">Last updated: December 18, 2026</p>
       </footer>
     </main>
+    <script>
+      (function () {
+        var links = document.querySelectorAll(".nav-link");
+        var map = {};
+        links.forEach(function (l) { map[l.getAttribute("href").slice(1)] = l; });
+        if (!("IntersectionObserver" in window)) return;
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting && map[e.target.id]) {
+              links.forEach(function (l) { l.classList.remove("active"); });
+              map[e.target.id].classList.add("active");
+            }
+          });
+        }, { rootMargin: "-40% 0px -55% 0px" });
+        Object.keys(map).forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) io.observe(el);
+        });
+      })();
+    </script>
   </body>
 </html>

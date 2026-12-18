@@ -1,8 +1,3 @@
-/*
-  Tailwind CSS v4 Preflight (the base reset that `@import "tailwindcss"` used to inject).
-  Wrapped in a cascade layer so it keeps the same low priority it had in Next.js:
-  anything in styles.css always wins over it.
-*/
 @layer base {
   *,
   ::after,
