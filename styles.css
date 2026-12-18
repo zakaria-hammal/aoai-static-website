@@ -1,7 +1,3 @@
-/* ============================================================
-   AOAI — Design System
-   ============================================================ */
-
 :root {
     /* Palette */
     --cyan: #05cfcf;
@@ -1050,7 +1046,7 @@ section {
 .medal-none { color: var(--text-dim); background: rgba(100, 116, 139, 0.08); font-weight: 500; }
 
 /* ============================================================
-   Coaches
+   Coaches — larger, more prominent cards
    ============================================================ */
 
 .coach-container {
@@ -1062,7 +1058,7 @@ section {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 2rem;
+    gap: 2.5rem;
 }
 
 .head-coaches-container {
@@ -1073,9 +1069,9 @@ section {
 
 .head-coach-card {
     position: relative;
-    max-width: 480px;
+    max-width: 560px;
     width: 100%;
-    padding: 2rem;
+    padding: 2.75rem 2.25rem;
     background: var(--surface);
     border: 1px solid rgba(32, 2, 198, 0.4);
     border-radius: var(--radius-lg);
@@ -1090,17 +1086,27 @@ section {
     border-color: rgba(32, 2, 198, 0.7);
 }
 
+/* Head coach gets a bigger name & role */
+.head-coach-card .coach-name { font-size: 1.75rem; }
+.head-coach-card .coach-role { font-size: 1rem; }
+.head-coach-card .coach-bio  { font-size: 1.1rem; }
+
+/* Regular coaches: bigger grid + bigger cards */
 .coaches-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 1.25rem;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.75rem;
     width: 100%;
-    max-width: 1100px;
+    max-width: 1150px;
 }
 
 .coach-card {
     position: relative;
-    padding: 1.75rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 220px;
+    padding: 2.25rem 1.75rem;
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
@@ -1116,7 +1122,12 @@ section {
 
 .coach-content { position: relative; z-index: 1; }
 
-.coach-name { margin: 0 0 0.5rem; font-size: 1.15rem; font-weight: 800; }
+.coach-name {
+    margin: 0 0 0.65rem;
+    font-size: 1.45rem;
+    font-weight: 800;
+    line-height: 1.25;
+}
 
 .name-gradient {
     background: var(--grad);
@@ -1126,8 +1137,8 @@ section {
 }
 
 .coach-role {
-    margin: 0 0 0.75rem;
-    font-size: 0.85rem;
+    margin: 0 0 0.9rem;
+    font-size: 0.95rem;
     font-weight: 700;
     color: #0c83ff;
     text-transform: uppercase;
@@ -1139,7 +1150,7 @@ section {
 .coach-role::after {
     content: "";
     position: absolute;
-    bottom: -4px;
+    bottom: -5px;
     left: 0;
     width: 100%;
     height: 2px;
@@ -1149,13 +1160,21 @@ section {
 
 .coach-bio {
     margin: 0;
-    font-size: 0.9rem;
+    font-size: 1rem;
     color: var(--text-muted);
-    line-height: 1.5;
+    line-height: 1.55;
+}
+
+@media (max-width: 700px) {
+    .coaches-grid { grid-template-columns: 1fr; gap: 1.25rem; }
+    .coach-card    { min-height: auto; padding: 1.75rem 1.5rem; }
+    .coach-name    { font-size: 1.25rem; }
+    .head-coach-card { padding: 2rem 1.5rem; }
+    .head-coach-card .coach-name { font-size: 1.4rem; }
 }
 
 /* ============================================================
-   Ambassadors
+   Ambassadors — show full image, no cropping
    ============================================================ */
 
 .ambassadors-section {
@@ -1167,7 +1186,7 @@ section {
     display: grid;
     grid-template-columns: 1fr;
     gap: 1.5rem;
-    max-width: 600px;
+    max-width: 620px;
     margin: 0 auto;
 }
 
@@ -1185,35 +1204,59 @@ section {
     transform: translateY(-4px);
 }
 
-.ambassador-image-container { aspect-ratio: 4 / 3; overflow: hidden; }
+/* Fixed portrait frame; image is centered and never clipped */
+.ambassador-image-container {
+    aspect-ratio: 4 / 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 50% 20%, rgba(5, 207, 207, 0.12), transparent 60%),
+        linear-gradient(160deg, var(--navy), #000);
+}
 
 .ambassador-image {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
     transition: transform 0.4s var(--ease);
 }
 
-.ambassador-card:hover .ambassador-image { transform: scale(1.05); }
+.ambassador-card:hover .ambassador-image { transform: scale(1.03); }
 
-.ambassador-info { padding: 1.25rem 1.5rem; text-align: center; }
+.ambassador-info {
+    padding: 1.5rem 1.5rem 1.75rem;
+    text-align: center;
+}
 
 .ambassador-name {
     margin: 0 0 0.35rem;
-    font-size: 1.25rem;
+    font-size: 1.35rem;
     font-weight: 700;
     color: var(--text);
     text-align: center;
 }
 
 .ambassador-role {
-    margin: 0 0 0.25rem;
-    font-size: 0.95rem;
+    margin: 0 0 0.3rem;
+    font-size: 1rem;
     font-weight: 600;
     color: var(--cyan);
 }
 
-.ambassador-university { margin: 0; font-size: 0.85rem; color: var(--text-muted); }
+.ambassador-university {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+@media (max-width: 600px) {
+    .ambassador-image-container { aspect-ratio: 1 / 1; }
+    .ambassador-name { font-size: 1.2rem; }
+}
 
 /* ============================================================
    Sponsors
